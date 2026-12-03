@@ -2,17 +2,26 @@
 
 import { useEffect } from 'react'
 
-/** Adds a `js` class and fades `.reveal` elements in as they enter the viewport. */
+/** Fades `.reveal` elements in once they have scrolled into (or past) the viewport. */
 export default function Reveal() {
   useEffect(() => {
     document.documentElement.classList.add('js')
-    const els = Array.from(document.querySelectorAll('.reveal'))
-    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } })
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
-    els.forEach((e) => io.observe(e))
-    return () => io.disconnect()
+    let pending = Array.from(document.querySelectorAll<HTMLElement>('.reveal'))
+    let raf = 0
+    const check = () => {
+      raf = 0
+      const limit = window.innerHeight * 0.94
+      pending = pending.filter((el) => {
+        if (el.getBoundingClientRect().top < limit) { el.classList.add('in'); return false }
+        return true
+      })
+      if (!pending.length) window.removeEventListener('scroll', onScroll)
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check) }
+    check()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf) }
   }, [])
   return null
 }

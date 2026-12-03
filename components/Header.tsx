@@ -36,7 +36,7 @@ export default function Header({ lang, t }: { lang: Lang; t: Dict['nav'] }) {
           <a href={`/${lang}`} aria-label="Exordium Financial Gate" className="relative z-10 flex items-center">
             <Logo light className={scrolled ? 'h-8 lg:h-9' : 'h-9 lg:h-10'} />
           </a>
-          <nav aria-label="Main" className="hidden items-center gap-9 text-[13px] font-medium tracking-wide text-paper/75 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-8 whitespace-nowrap text-[13px] font-medium tracking-wide text-paper/75 xl:flex">
             {links.map((l) => (
               <a key={l.href} href={l.href} className={`relative py-1 transition hover:text-gold-2 ${isActive(l.href) ? 'text-gold-2' : ''}`}>
                 {l.label}
@@ -57,7 +57,7 @@ export default function Header({ lang, t }: { lang: Lang; t: Dict['nav'] }) {
               {t.contact}
             </a>
             <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? t.close : t.menu}
-              className="grid h-11 w-11 place-items-center rounded-full border border-paper/20 text-paper lg:hidden">
+              className="grid h-11 w-11 place-items-center rounded-full border border-paper/20 text-paper xl:hidden">
               <span className="relative block h-3 w-4">
                 <span className={`absolute left-0 top-0 h-px w-4 bg-current transition ${open ? 'top-1.5 rotate-45' : ''}`} />
                 <span className={`absolute left-0 top-1.5 h-px w-4 bg-current transition ${open ? 'opacity-0' : ''}`} />
@@ -69,7 +69,7 @@ export default function Header({ lang, t }: { lang: Lang; t: Dict['nav'] }) {
       </header>
 
       {/* mobile menu */}
-      <div className={`fixed inset-0 z-40 bg-navy text-paper transition-all duration-500 lg:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}>
+      <div className={`fixed inset-0 z-40 bg-navy text-paper transition-all duration-500 xl:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}>
         <div className="flex h-full flex-col px-6 pb-10 pt-28">
           <nav aria-label="Mobile" className="flex flex-col">
             {links.map((l, i) => (

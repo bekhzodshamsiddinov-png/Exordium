@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { IMG, type Dict, type Lang } from '@/lib/i18n'
 import { Arrow, Container, Eyebrow, StatusBadge } from './ui'
 
@@ -5,8 +6,7 @@ import { Arrow, Container, Eyebrow, StatusBadge } from './ui'
 export function PageHero({ eyebrow, title, lead, image = IMG.hero }: { eyebrow: string; title: string; lead: string; image?: string }) {
   return (
     <section className="grain relative overflow-hidden bg-navy text-paper">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image} alt="" className="slowzoom absolute inset-0 h-full w-full object-cover opacity-30 lg:left-auto lg:w-[55%] lg:opacity-70" />
+      <div className="slowzoom absolute inset-y-0 right-0 w-full opacity-30 lg:w-[55%] lg:opacity-70"><Image src={image} alt="" fill priority sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" /></div>
       <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/95 to-navy/40" />
       <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/70" />
       <Container className="relative pb-20 pt-40 lg:pb-28 lg:pt-52">
@@ -39,8 +39,7 @@ export function LeaderFigure({ t, lang, full }: { t: Dict; lang: Lang; full?: bo
   return (
     <figure className="reveal relative">
       <div className="overflow-hidden rounded-2xl bg-stone">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.ceo} alt="Tolib Yusupov" loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
+        <Image src={IMG.ceo} alt="Tolib Yusupov" width={506} height={608} sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/5] w-full object-cover object-top" />
       </div>
       {!full && (
         <figcaption className="relative -mt-24 ml-5 mr-5 rounded-2xl bg-navy p-7 text-paper shadow-2xl shadow-navy/30 lg:-ml-16 lg:mr-10">

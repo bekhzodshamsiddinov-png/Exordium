@@ -2,11 +2,12 @@
   "name": "exordium",
   "version": "1.0.0",
   "private": true,
-  "description": "Exordium Financial Gate — corporate website (UZ / RU / EN)",
+  "description": "Exordium Financial Gate \u2014 corporate website (UZ / RU / EN)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "prebuild": "node scripts/fetch-media.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

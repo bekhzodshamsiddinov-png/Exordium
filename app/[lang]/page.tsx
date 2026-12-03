@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Contact from '@/components/Contact'
 import Faq from '@/components/Faq'
@@ -23,8 +24,7 @@ export default async function Home({ params }: P) {
     <>
       {/* ───────── HERO ───────── */}
       <section className="grain relative overflow-hidden bg-navy text-paper">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.hero} alt="" fetchPriority="high" className="slowzoom absolute inset-y-0 right-0 h-full w-full object-cover opacity-50 lg:w-[58%] lg:opacity-100" />
+        <div className="slowzoom absolute inset-y-0 right-0 w-full opacity-50 lg:w-[58%] lg:opacity-100"><Image src={IMG.hero} alt="" fill priority sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" /></div>
         <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/95 to-navy/30 lg:via-navy/80 lg:to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/70" />
 
@@ -77,8 +77,7 @@ export default async function Home({ params }: P) {
             <Eyebrow n="01">{t.investors.eyebrow}</Eyebrow>
             <h2 className="mt-6 font-display text-[42px] font-medium leading-[1.02] sm:text-[52px] lg:text-[64px]"><Accent parts={[t.investors.title[0], t.investors.title[1], '']} tone="gold-3" /></h2>
             <div className="relative mt-12 overflow-hidden rounded-2xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMG.investor} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-[1.5s] hover:scale-105" />
+                    <Image src={IMG.investor} alt="" width={1264} height={848} sizes="(min-width:1024px) 40vw, 100vw" className="aspect-[4/3] w-full object-cover transition duration-[1.5s] hover:scale-105" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-6 text-paper">
                 <p className="text-[11px] uppercase tracking-[0.28em] text-gold-2">{t.investors.imageTag}</p>
                 <p className="mt-2 font-display text-2xl">{t.investors.imageText}</p>

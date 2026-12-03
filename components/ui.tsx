@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { IMG, type Status } from '@/lib/i18n'
 
@@ -49,8 +50,7 @@ export function StatusBadge({ s, label, dark }: { s: Status; label: string; dark
 
 export function Logo({ light, className = 'h-9 lg:h-10' }: { light?: boolean; className?: string }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={IMG.logo} alt="Exordium Financial Gate" width={925} height={222} className={`w-auto ${className} ${light ? 'brightness-0 invert' : ''}`} />
+    <Image src={IMG.logo} alt="Exordium Financial Gate" width={925} height={222} priority className={`w-auto ${className} ${light ? 'brightness-0 invert' : ''}`} />
   )
 }
 

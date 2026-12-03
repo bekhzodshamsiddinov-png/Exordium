@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { CONTACT, IMG, type Dict, type Lang } from '@/lib/i18n'
 import ContactForm from './ContactForm'
 import { Accent, Eyebrow, Logo } from './ui'
@@ -9,8 +10,7 @@ export default function Contact({ t, lang, n = '06' }: { t: Dict; lang: Lang; n?
   return (
     <section id="contact" className="px-3 pb-3 lg:px-6 lg:pb-6">
       <div className="grain relative overflow-hidden rounded-[28px] bg-navy text-paper">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.boardroom} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+        <Image src={IMG.boardroom} alt="" fill sizes="100vw" quality={70} className="object-cover opacity-25" />
         <div className="absolute inset-0 bg-gradient-to-br from-navy via-navy/90 to-navy/70" />
 
         <div className="relative mx-auto grid max-w-[1320px] gap-14 px-6 py-20 lg:grid-cols-12 lg:px-10 lg:py-28">

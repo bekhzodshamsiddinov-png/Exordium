@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { Metadata } from 'next'
 import Contact from '@/components/Contact'
 import { Container, Eyebrow } from '@/components/ui'
@@ -28,8 +29,7 @@ export default async function Team({ params }: P) {
           </div>
           <div className="rise rise-3 lg:col-span-4 lg:col-start-9">
             <div className="overflow-hidden rounded-2xl border border-paper/10 bg-navy-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={IMG.ceo} alt="Tolib Yusupov" fetchPriority="high" className="aspect-[4/5] w-full object-cover object-top" />
+                    <Image src={IMG.ceo} alt="Tolib Yusupov" width={506} height={608} priority sizes="(min-width:1024px) 33vw, 100vw" className="aspect-[4/5] w-full object-cover object-top" />
             </div>
           </div>
         </Container>
@@ -48,8 +48,7 @@ export default async function Team({ params }: P) {
             {TEAM.map((m) => (
               <li key={m.email} className="reveal group">
                 <div className="overflow-hidden rounded-2xl bg-sand">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={IMG.team + m.photo} alt={m.name} loading="lazy" className="aspect-[4/5] w-full object-cover object-top grayscale-[35%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
+                            <Image src={IMG.team + m.photo} alt={m.name} width={800} height={1000} sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="aspect-[4/5] w-full object-cover object-top grayscale-[35%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
                 </div>
                 <h3 className="mt-6 font-display text-[26px] leading-tight">{m.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{m.role[lang]}</p>

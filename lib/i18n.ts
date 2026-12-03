@@ -7,12 +7,12 @@ export type Status = 'live' | 'dev' | 'plan'
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://efg.uz'
 
 export const IMG = {
-  hero: 'https://cdn.magicpatterns.com/patterns/generated-images/1b5d3229-319b-48e9-bf7a-1a2abc144272.jpg',
-  investor: 'https://cdn.magicpatterns.com/patterns/generated-images/45cd25c7-f488-4e20-8d7e-9f735b215d75.jpg',
-  boardroom: 'https://cdn.magicpatterns.com/patterns/generated-images/c11dfc16-ba51-4f70-86b4-fb9d976acbd1.jpg',
-  logo: 'https://efg.uz/assets/images/logo-efg.png',
-  ceo: 'https://efg.uz/assets/images/team/tolib-yusupov.png',
-  team: 'https://efg.uz/assets/images/team/',
+  hero: '/media/hero.jpg',
+  investor: '/media/investor.jpg',
+  boardroom: '/media/boardroom.jpg',
+  logo: '/media/logo.png',
+  ceo: '/media/tolib-yusupov.png',
+  team: '/media/',
 }
 
 export const CONTACT = {
